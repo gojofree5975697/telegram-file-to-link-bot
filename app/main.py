@@ -27,7 +27,7 @@ from admin.bootstrap import bootstrap_admin
 from admin.routes import router as admin_router
 
 from app.state import cleanup_expired_files
-from api.routes import router as file_router
+from api.routes import FileCORSMiddleware, router as file_router
 from bot.bot import create_bot
 from db.database import Database
 
@@ -75,6 +75,7 @@ async def lifespan(app):
 
 
 app = FastAPI(title="Telegram File Link Bot", lifespan=lifespan)
+app.add_middleware(FileCORSMiddleware)
 app.include_router(file_router)
 
 
